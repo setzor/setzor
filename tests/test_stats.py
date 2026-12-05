@@ -72,25 +72,24 @@ def test_render_cards_produce_themed_svg():
     assert "top languages" in langs_svg
 
 
-def test_otter_sprite_rows_are_uniform():
-    width = len(stats.OTTER_BODY[0])
-    for row in stats.OTTER_BODY:
-        assert len(row) == width
-    for face in (stats.OTTER_HAPPY_FACE, stats.OTTER_BORED_FACE):
-        for row in face.values():
-            assert len(row) == width
+def test_otter_variant_matches_commit_activity():
+    assert stats.otter_variant(True) == "otter-happy.png"
+    assert stats.otter_variant(False) == "otter-bored.png"
 
 
-def test_render_otter_moods_differ():
-    happy = stats.render_otter(True)
-    bored = stats.render_otter(False)
-    for svg in (happy, bored):
-        assert f'width="{stats.CARD_WIDTH}" height="{stats.CARD_HEIGHT}"' in svg
-        assert f'rx="{stats.CARD_RADIUS}"' in svg
-    assert stats.OTTER_PALETTE["H"] in happy
-    assert stats.OTTER_PALETTE["Z"] in bored
-    assert stats.OTTER_PALETTE["H"] not in bored
-    assert happy != bored
+def test_write_otter_copies_the_active_variant(tmp_path):
+    import shutil
+
+    for name in ("otter-happy.png", "otter-bored.png"):
+        shutil.copy(os.path.join(stats.ASSETS_DIR, name), tmp_path / name)
+    user = {"recentCommits": {"totalCommitContributions": 5}}
+    out = stats.write_otter(user, str(tmp_path))
+    with open(out, "rb") as handle:
+        assert handle.read() == (tmp_path / "otter-happy.png").read_bytes()
+    user = {"recentCommits": {"totalCommitContributions": 0}}
+    out = stats.write_otter(user, str(tmp_path))
+    with open(out, "rb") as handle:
+        assert handle.read() == (tmp_path / "otter-bored.png").read_bytes()
 
 
 def test_all_cards_share_uniform_dimensions_and_radius():
