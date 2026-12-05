@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
@@ -20,7 +20,7 @@ CARD_HEIGHT = 165
 CARD_RADIUS = 12
 
 GRAPHQL_QUERY = """
-query($login: String!) {
+query($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
     followers { totalCount }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100, orderBy: {field: PUSHED_AT, direction: DESC}) {
@@ -42,6 +42,9 @@ query($login: String!) {
         weeks { contributionDays { date contributionCount weekday } }
       }
     }
+    recentCommits: contributionsCollection(from: $from, to: $to) {
+      totalCommitContributions
+    }
   }
 }
 """
@@ -49,7 +52,13 @@ query($login: String!) {
 
 def fetch_stats(login: str, token: str) -> dict:
     """Fetch profile stats from the GitHub GraphQL API."""
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode()
+    to = datetime.now(timezone.utc)
+    variables = {
+        "login": login,
+        "from": (to - timedelta(days=7)).isoformat().replace("+00:00", "Z"),
+        "to": to.isoformat().replace("+00:00", "Z"),
+    }
+    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": variables}).encode()
     request = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -184,13 +193,100 @@ def render_langs_card(languages: list[dict], width: int = CARD_WIDTH, height: in
     return "\n".join(lines)
 
 
+OTTER_PALETTE = {
+    "K": "171130",
+    "B": "A9714B",
+    "D": "7C4F2E",
+    "C": "F2E9D8",
+    "E": "171130",
+    "N": "FF9F68",
+    "H": "E86A92",
+    "Z": "9F8AA8",
+}
+
+OTTER_BODY = [
+    "....KK......KK....",
+    "...KBBK....KBBK...",
+    "...KBBBBBBBBBBK...",
+    "..KBBBBBBBBBBBBK..",
+    "..KBBBBBBBBBBBBK..",
+    "..KBBBBBBBBBBBBK..",
+    "..KBBBBBNNBBBBBK..",
+    "..KBBBBBBBBBBBBK..",
+    "..KBBBBBBBBBBBBK..",
+    "..KCCCCCCCCCCCCK..",
+    "..KCCCCCCCCCCCCK..",
+    ".KBBKCCCCCCCCKBBK.",
+    ".KBBKCCCCCCCCKBBK.",
+    ".KBBBBBBBBBBBBBBK.",
+    ".KDDKBBBBBBBBKDDK.",
+    "..KKKK......KKKK..",
+]
+
+OTTER_HAPPY_FACE = {
+    3: "..KBBEEBBBBEEBBK..",
+    4: "..KBEBBEBBEBBEBK..",
+    7: "..KBBBEBBBBEBBBK..",
+    8: "..KBBBBEEEEBBBBK..",
+}
+
+OTTER_BORED_FACE = {
+    3: "..KBBBBBBBBBBBBK..",
+    4: "..KBBEEBBBBEEBBK..",
+    7: "..KBBBBBBBBBBBBK..",
+    8: "..KBBBBEEEEBBBBK..",
+}
+
+OTTER_HEART = [
+    ".HH.HH.",
+    "HHHHHHH",
+    ".HHHHH.",
+    "..HHH..",
+    "...H...",
+]
+
+OTTER_Z = [
+    "Z.Z",
+    ".Z.",
+    "Z.Z",
+]
+
+
+def render_otter(active: bool, width: int = CARD_WIDTH, height: int = CARD_HEIGHT) -> str:
+    """Render the mood otter: happy with a fish after a commit this week, bored otherwise."""
+    rows = list(OTTER_BODY)
+    face = OTTER_HAPPY_FACE if active else OTTER_BORED_FACE
+    for index, row in face.items():
+        rows[index] = row
+    lines = _card(width, height, "the otter")
+    cell = 9
+    ox = (width - 18 * cell) // 2
+    oy = (height - len(rows) * cell) // 2
+    sprites = [(rows, ox, oy)]
+    if active:
+        sprites.append((OTTER_HEART, ox + 18 * cell + 40, oy + 5 * cell))
+    else:
+        sprites.append((OTTER_Z, ox + 18 * cell + 35, oy + 2 * cell))
+        sprites.append((OTTER_Z, ox + 18 * cell + 65, oy + 5 * cell))
+    for sprite, sx, sy in sprites:
+        for y, row in enumerate(sprite):
+            for x, char in enumerate(row):
+                if char == ".":
+                    continue
+                lines.append(f'<rect x="{sx + x * cell}" y="{sy + y * cell}" width="{cell}" height="{cell}" fill="#{OTTER_PALETTE[char]}"/>')
+    lines.append("</svg>")
+    return "\n".join(lines)
+
+
 def write_cards(user: dict, assets_dir: str = ASSETS_DIR) -> list[str]:
     """Render all cards and write them into the assets directory."""
     os.makedirs(assets_dir, exist_ok=True)
+    active = user.get("recentCommits", {}).get("totalCommitContributions", 0) > 0
     cards = {
         "stats.svg": render_stats_card(user, CARD_WIDTH, CARD_HEIGHT),
         "streak.svg": render_streak_card(user, CARD_WIDTH, CARD_HEIGHT),
         "top-langs.svg": render_langs_card(aggregate_languages(user), CARD_WIDTH, CARD_HEIGHT),
+        "otter.svg": render_otter(active, CARD_WIDTH, CARD_HEIGHT),
     }
     paths = []
     for name, svg in cards.items():

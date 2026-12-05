@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="165" viewBox="0 0 495 165" role="img">
 <rect width="495" height="165" rx="12" fill="#1B1630"/>
 <text x="24" y="34" font-family="monospace" font-size="18" font-weight="bold" fill="#FFD97D">streak log</text>
-<text x="24" y="92" font-family="monospace" font-size="30" font-weight="bold" fill="#FF9F68">2</text>
+<text x="24" y="92" font-family="monospace" font-size="30" font-weight="bold" fill="#FF9F68">3</text>
 <text x="24" y="118" font-family="monospace" font-size="12" fill="#9F8AA8">current streak</text>
 <text x="173" y="92" font-family="monospace" font-size="30" font-weight="bold" fill="#FFD97D">11</text>
 <text x="173" y="118" font-family="monospace" font-size="12" fill="#9F8AA8">longest streak</text>
-<text x="322" y="92" font-family="monospace" font-size="30" font-weight="bold" fill="#F2E9D8">767</text>
+<text x="322" y="92" font-family="monospace" font-size="30" font-weight="bold" fill="#F2E9D8">770</text>
 <text x="322" y="118" font-family="monospace" font-size="12" fill="#9F8AA8">total contributions</text>
 </svg>

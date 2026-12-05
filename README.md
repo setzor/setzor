@@ -55,15 +55,15 @@ i make small, useful tools, the cozy kind that feel like a warm mug on a cold ni
 
 ---
 
-## 🐍 the contribution snake
+## 🦦 the otterly committed
 
 <div align="center">
 
-<img src="assets/github-contribution-grid-snake.svg" width="504" alt="sleeping contribution snake, coiled in a circle" />
+<img src="assets/otter.svg" width="495" alt="pixel otter, happy with a heart after a commit this week, bored when the week is quiet" />
 
 </div>
 
-*he naps six days a week and eats commits in his dreams.*
+*he floats through the week — content after a fresh commit, bored when the commits run dry.*
 
 ---
 
