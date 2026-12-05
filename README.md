@@ -59,7 +59,7 @@ i make small, useful tools, the cozy kind that feel like a warm mug on a cold ni
 
 <div align="center">
 
-<img src="assets/otter.svg?v=2" width="495" alt="pixel otter, happy with a heart after a commit this week, bored when the week is quiet" />
+<img src="assets/otter.png?v=3" width="260" alt="pixel otter, smiling after a commit this week, plain when the week is quiet" />
 
 </div>
 
