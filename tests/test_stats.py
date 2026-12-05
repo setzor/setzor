@@ -70,3 +70,28 @@ def test_render_cards_produce_themed_svg():
     assert "748" in stats_svg
     assert "streak log" in streak_svg
     assert "top languages" in langs_svg
+
+
+def test_all_cards_share_uniform_dimensions_and_radius():
+    user = {
+        "followers": {"totalCount": 1},
+        "repositories": {"nodes": [{"stargazerCount": 1, "languages": {"edges": []}}]},
+        "contributionsCollection": {
+            "totalCommitContributions": 1,
+            "totalIssueContributions": 1,
+            "totalPullRequestContributions": 1,
+            "totalPullRequestReviewContributions": 1,
+            "contributionCalendar": {
+                "totalContributions": 1,
+                "weeks": [{"contributionDays": [_day(0, 1)]}],
+            },
+        },
+    }
+    cards = [
+        stats.render_stats_card(user, stats.CARD_WIDTH, stats.CARD_HEIGHT),
+        stats.render_streak_card(user, stats.CARD_WIDTH, stats.CARD_HEIGHT),
+        stats.render_langs_card(stats.aggregate_languages(user), stats.CARD_WIDTH, stats.CARD_HEIGHT),
+    ]
+    for svg in cards:
+        assert f'width="{stats.CARD_WIDTH}" height="{stats.CARD_HEIGHT}"' in svg
+        assert f'rx="{stats.CARD_RADIUS}"' in svg

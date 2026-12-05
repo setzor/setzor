@@ -43,12 +43,14 @@ i make small, useful tools, the cozy kind that feel like a warm mug on a cold ni
 
 ## 📊 pixel stats
 
-<p>
-<img src="assets/stats.svg" height="165" alt="github stats" />
-<img src="assets/streak.svg" height="165" alt="streak stats" />
+<p align="center">
+<img src="assets/stats.svg" width="495" alt="github stats" />
 </p>
 <p align="center">
-<img src="assets/top-langs.svg" height="165" alt="top languages" />
+<img src="assets/streak.svg" width="495" alt="streak stats" />
+</p>
+<p align="center">
+<img src="assets/top-langs.svg" width="495" alt="top languages" />
 </p>
 
 ---

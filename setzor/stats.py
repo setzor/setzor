@@ -15,6 +15,10 @@ TEXT = "F2E9D8"
 ACCENT = "FF9F68"
 MUTED = "9F8AA8"
 
+CARD_WIDTH = 495
+CARD_HEIGHT = 165
+CARD_RADIUS = 12
+
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
@@ -104,22 +108,23 @@ def aggregate_languages(user: dict, limit: int = 8) -> list[dict]:
 def _card(width: int, height: int, title: str) -> list[str]:
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
-        f'<rect width="{width}" height="{height}" rx="8" fill="#{BG}"/>',
+        f'<rect width="{width}" height="{height}" rx="{CARD_RADIUS}" fill="#{BG}"/>',
         f'<text x="24" y="34" font-family="monospace" font-size="18" font-weight="bold" fill="#{TITLE}">{title}</text>',
     ]
     return lines
 
 
-def _text(x: int, y: int, content: str, fill: str, size: int = 14, bold: bool = False) -> str:
+def _text(x: int, y: int, content: str, fill: str, size: int = 14, bold: bool = False, anchor: str = "start") -> str:
     weight = ' font-weight="bold"' if bold else ""
-    return f'<text x="{x}" y="{y}" font-family="monospace" font-size="{size}"{weight} fill="#{fill}">{content}</text>'
+    end = ' text-anchor="end"' if anchor == "end" else ""
+    return f'<text x="{x}" y="{y}" font-family="monospace" font-size="{size}"{weight}{end} fill="#{fill}">{content}</text>'
 
 
 def _escape(value: object) -> str:
     return str(value).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
-def render_stats_card(user: dict, width: int = 495, height: int = 165) -> str:
+def render_stats_card(user: dict, width: int = CARD_WIDTH, height: int = CARD_HEIGHT) -> str:
     """Render the adventurer's log card: stars, commits, PRs, issues, reviews, contributions."""
     collection = user["contributionsCollection"]
     stars = sum(repo["stargazerCount"] for repo in user["repositories"]["nodes"])
@@ -136,13 +141,13 @@ def render_stats_card(user: dict, width: int = 495, height: int = 165) -> str:
     for label, value in rows:
         lines.append(f'<rect x="24" y="{y - 10}" width="8" height="8" fill="#{ACCENT}"/>')
         lines.append(_text(42, y, label, TEXT))
-        lines.append(_text(width - 24, y, str(value), ACCENT, bold=True))
+        lines.append(_text(width - 24, y, str(value), ACCENT, bold=True, anchor="end"))
         y += 18
     lines.append("</svg>")
     return "\n".join(lines)
 
 
-def render_streak_card(user: dict, width: int = 495, height: int = 165) -> str:
+def render_streak_card(user: dict, width: int = CARD_WIDTH, height: int = CARD_HEIGHT) -> str:
     """Render the streak card: current streak, longest streak, total contributions."""
     days = contribution_days(user)
     current, longest = compute_streaks(days)
@@ -162,16 +167,18 @@ def render_streak_card(user: dict, width: int = 495, height: int = 165) -> str:
     return "\n".join(lines)
 
 
-def render_langs_card(languages: list[dict], width: int = 320, height: int = 165) -> str:
-    """Render the compact top languages card with one bar per language."""
+def render_langs_card(languages: list[dict], width: int = CARD_WIDTH, height: int = CARD_HEIGHT) -> str:
+    """Render the top languages card with one full-width bar per language."""
     lines = _card(width, height, "top languages")
+    bar_x = 150
+    bar_max = width - bar_x - 80
     y = 56
     for item in languages:
         color = (item["color"] or ACCENT).lstrip("#")
-        bar_width = max(2, int((width - 150) * item["percent"] / 100))
+        bar_width = max(2, int(bar_max * item["percent"] / 100))
         lines.append(_text(24, y, _escape(item["name"]), TEXT, size=11))
-        lines.append(f'<rect x="110" y="{y - 8}" width="{bar_width}" height="7" fill="#{color}"/>')
-        lines.append(_text(width - 24, y, f'{item["percent"]}%', MUTED, size=11))
+        lines.append(f'<rect x="{bar_x}" y="{y - 8}" width="{bar_width}" height="7" rx="3" fill="#{color}"/>')
+        lines.append(_text(width - 24, y, f'{item["percent"]}%', MUTED, size=11, anchor="end"))
         y += 14
     lines.append("</svg>")
     return "\n".join(lines)
@@ -181,9 +188,9 @@ def write_cards(user: dict, assets_dir: str = ASSETS_DIR) -> list[str]:
     """Render all cards and write them into the assets directory."""
     os.makedirs(assets_dir, exist_ok=True)
     cards = {
-        "stats.svg": render_stats_card(user),
-        "streak.svg": render_streak_card(user),
-        "top-langs.svg": render_langs_card(aggregate_languages(user)),
+        "stats.svg": render_stats_card(user, CARD_WIDTH, CARD_HEIGHT),
+        "streak.svg": render_streak_card(user, CARD_WIDTH, CARD_HEIGHT),
+        "top-langs.svg": render_langs_card(aggregate_languages(user), CARD_WIDTH, CARD_HEIGHT),
     }
     paths = []
     for name, svg in cards.items():
