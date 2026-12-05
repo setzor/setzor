@@ -201,51 +201,50 @@ OTTER_PALETTE = {
     "E": "171130",
     "W": "FFFFFF",
     "N": "FF9F68",
+    "R": "F4A7B9",
+    "S": "7FD1E8",
     "H": "E86A92",
     "Z": "9F8AA8",
 }
 
 OTTER_BODY = [
-    ".......KK................KK.......",
-    "......KBBK..............KBBK......",
-    "......KBBK..............KBBK......",
-    ".....KBBBBBBBBBBBBBBBBBBBBBBK.....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "....KBBBBBBBCCCNNNNCCCBBBBBBBK....",
-    "....KBKKKKBBCCNNNNNNCCBBKKKKBK....",
-    "....KBBBBBBBCCCCCCCCCCBBBBBBBK....",
-    "....KBKKKKBBCCCCCCCCCCBBKKKKBK....",
-    "....KBBBBBBBBBBBBBBBBBBBBBBBBK....",
-    "......KBBBBBBBBBBBBBBBBBBBBK......",
-    "......KBBBBBBBBBBBBBBBBBBBBK......",
-    "......KBBBCCCCCCCCCCCCCCBBBK......",
-    "......KBBBCCCCCCCCCCCCCCBBBK......",
-    "......KBBBCCCCCCCCCCCCCCBBBK......",
-    "......KBBBCCCCCCCCCCCCCCBBBK......",
-    "......KBBBCCCCCCCCCCCCCCBBBK......",
-    "......KBBKCCCCCCCCCCCCCCKBBK......",
-    "......KBBKCCCCCCCCCCCCCCKBBK......",
-    "......KBBBBBBBBBBBBBBBBBBBBK......",
-    "......KDDKBBBBBBBBBBBBBBKDDK......",
-    "......KKKKBBBBBBBBBBBBBBKKKK......",
-    ".......KKKKKKKKKKKKKKKKKKKK.......",
+    "....KKK..........KKK....",
+    "...KBBK........KBBK.....",
+    "...KBBBK......KBBBK.....",
+    "..KBBBBBBBBBBBBBBBBBBK..",
+    ".KBBBBBBBBBBBBBBBBBBBBK.",
+    ".KBBBBBBBBBBBBBBBBBBBBK.",
+    ".KBBBEEEEBBBBBBEEEEBBBK.",
+    ".KBBBEWWEBBBBBBEWWEBBBK.",
+    ".KBBBEWWEBBBBBBEWWEBBBK.",
+    ".KBBBEEEEBBBBBBEEEEBBBK.",
+    ".KBRRBBBBBBNNBBBBBBRRBK.",
+    ".KKKKBBBBBEBBEBBBBBKKKK.",
+    ".KKKKBBBBBBEEBBBBBBKKKK.",
+    ".KBBBBSSSSSSSSSSSSBBBBK.",
+    "..KBBBBBBBBBBBBBBBBBBK..",
+    "..KBBCCCCCCCCCCCCCCBBK..",
+    "..KBBCCCCCCCCCCCCCCBBK..",
+    "..KBBCCCCCCCCCCCCCCBBK..",
+    "..KBBCCCCCCCCCCCCCCBBK..",
+    "..KBBCCCCCCCCCCCCCCBBK..",
+    "..KBBKCCCCCCCCCCCCKBBK..",
+    "..KBBKCCCCCCCCCCCCKBBK..",
+    "..KBBBBBBBBBBBBBBBBBBK..",
+    "..KDDKBBBBBBBBBBBBKDDK..",
+    "...KKKBBBBBBBBBBBBKKK...",
+    "....KKKKKKKKKKKKKKKK....",
 ]
 
-OTTER_HAPPY_FACE = {
-    5: "....KBBBBEEEEEBBBBBBEEEEEBBBBK....",
-    6: "....KBBBBEWWEEBBBBBBEWWEEBBBBK....",
-    7: "....KBBBBEEEEEBBBBBBEEEEEBBBBK....",
-    11: "....KBBBBBBBCECCCCCCECBBBBBBBK....",
-    12: "....KBKKKKBBCCEEEEEECCBBKKKKBK....",
-}
+OTTER_HAPPY_FACE = {}
 
 OTTER_BORED_FACE = {
-    6: "....KBBBBEEEEEBBBBBBEEEEEBBBBK....",
-    11: "....KBBBBBBBCCCEEEEECCBBBBBBBK....",
+    6: ".KBBBBBBBBBBBBBBBBBBBBK.",
+    7: ".KBBBEEEEBBBBBBEEEEBBBK.",
+    8: ".KBBBBBBBBBBBBBBBBBBBBK.",
+    9: ".KBBBBBBBBBBBBBBBBBBBBK.",
+    11: ".KKKKBBBBBEEEEBBBBBKKKK.",
+    12: ".KKKKBBBBBBBBBBBBBBKKKK.",
 }
 
 OTTER_HEART = [
@@ -270,15 +269,15 @@ def render_otter(active: bool, width: int = CARD_WIDTH, height: int = CARD_HEIGH
     for index, row in face.items():
         rows[index] = row
     lines = _card(width, height, "the otter")
-    cell = 4
-    ox = (width - 34 * cell) // 2
+    cell = 5
+    ox = (width - 24 * cell) // 2
     oy = (height - len(rows) * cell) // 2
     sprites = [(rows, ox, oy)]
     if active:
-        sprites.append((OTTER_HEART, ox + 34 * cell + 45, oy + 5 * cell))
+        sprites.append((OTTER_HEART, ox + 24 * cell + 50, oy + 5 * cell))
     else:
-        sprites.append((OTTER_Z, ox + 34 * cell + 40, oy + 2 * cell))
-        sprites.append((OTTER_Z, ox + 34 * cell + 70, oy + 5 * cell))
+        sprites.append((OTTER_Z, ox + 24 * cell + 45, oy + 2 * cell))
+        sprites.append((OTTER_Z, ox + 24 * cell + 75, oy + 5 * cell))
     for sprite, sx, sy in sprites:
         for y, row in enumerate(sprite):
             for x, char in enumerate(row):
