@@ -193,110 +193,31 @@ def render_langs_card(languages: list[dict], width: int = CARD_WIDTH, height: in
     return "\n".join(lines)
 
 
-OTTER_PALETTE = {
-    "K": "171130",
-    "B": "A9714B",
-    "D": "7C4F2E",
-    "C": "F2E9D8",
-    "E": "171130",
-    "W": "FFFFFF",
-    "N": "FF9F68",
-    "R": "F4A7B9",
-    "S": "7FD1E8",
-    "H": "E86A92",
-    "Z": "9F8AA8",
-}
-
-OTTER_BODY = [
-    "....KKK..........KKK....",
-    "...KBBK........KBBK.....",
-    "...KBBBK......KBBBK.....",
-    "..KBBBBBBBBBBBBBBBBBBK..",
-    ".KBBBBBBBBBBBBBBBBBBBBK.",
-    ".KBBBBBBBBBBBBBBBBBBBBK.",
-    ".KBBBEEEEBBBBBBEEEEBBBK.",
-    ".KBBBEWWEBBBBBBEWWEBBBK.",
-    ".KBBBEWWEBBBBBBEWWEBBBK.",
-    ".KBBBEEEEBBBBBBEEEEBBBK.",
-    ".KBRRBBBBBBNNBBBBBBRRBK.",
-    ".KKKKBBBBBEBBEBBBBBKKKK.",
-    ".KKKKBBBBBBEEBBBBBBKKKK.",
-    ".KBBBBSSSSSSSSSSSSBBBBK.",
-    "..KBBBBBBBBBBBBBBBBBBK..",
-    "..KBBCCCCCCCCCCCCCCBBK..",
-    "..KBBCCCCCCCCCCCCCCBBK..",
-    "..KBBCCCCCCCCCCCCCCBBK..",
-    "..KBBCCCCCCCCCCCCCCBBK..",
-    "..KBBCCCCCCCCCCCCCCBBK..",
-    "..KBBKCCCCCCCCCCCCKBBK..",
-    "..KBBKCCCCCCCCCCCCKBBK..",
-    "..KBBBBBBBBBBBBBBBBBBK..",
-    "..KDDKBBBBBBBBBBBBKDDK..",
-    "...KKKBBBBBBBBBBBBKKK...",
-    "....KKKKKKKKKKKKKKKK....",
-]
-
-OTTER_HAPPY_FACE = {}
-
-OTTER_BORED_FACE = {
-    6: ".KBBBBBBBBBBBBBBBBBBBBK.",
-    7: ".KBBBEEEEBBBBBBEEEEBBBK.",
-    8: ".KBBBBBBBBBBBBBBBBBBBBK.",
-    9: ".KBBBBBBBBBBBBBBBBBBBBK.",
-    11: ".KKKKBBBBBEEEEBBBBBKKKK.",
-    12: ".KKKKBBBBBBBBBBBBBBKKKK.",
-}
-
-OTTER_HEART = [
-    ".HH.HH.",
-    "HHHHHHH",
-    ".HHHHH.",
-    "..HHH..",
-    "...H...",
-]
-
-OTTER_Z = [
-    "Z.Z",
-    ".Z.",
-    "Z.Z",
-]
+def otter_variant(active: bool) -> str:
+    """Pick the otter image variant: smiling after a commit this week, plain otherwise."""
+    return "otter-happy.png" if active else "otter-bored.png"
 
 
-def render_otter(active: bool, width: int = CARD_WIDTH, height: int = CARD_HEIGHT) -> str:
-    """Render the mood otter: happy with a fish after a commit this week, bored otherwise."""
-    rows = list(OTTER_BODY)
-    face = OTTER_HAPPY_FACE if active else OTTER_BORED_FACE
-    for index, row in face.items():
-        rows[index] = row
-    lines = _card(width, height, "the otter")
-    cell = 5
-    ox = (width - 24 * cell) // 2
-    oy = (height - len(rows) * cell) // 2
-    sprites = [(rows, ox, oy)]
-    if active:
-        sprites.append((OTTER_HEART, ox + 24 * cell + 50, oy + 5 * cell))
-    else:
-        sprites.append((OTTER_Z, ox + 24 * cell + 45, oy + 2 * cell))
-        sprites.append((OTTER_Z, ox + 24 * cell + 75, oy + 5 * cell))
-    for sprite, sx, sy in sprites:
-        for y, row in enumerate(sprite):
-            for x, char in enumerate(row):
-                if char == ".":
-                    continue
-                lines.append(f'<rect x="{sx + x * cell}" y="{sy + y * cell}" width="{cell}" height="{cell}" fill="#{OTTER_PALETTE[char]}"/>')
-    lines.append("</svg>")
-    return "\n".join(lines)
+def write_otter(user: dict, assets_dir: str = ASSETS_DIR) -> str:
+    """Copy the mood-appropriate otter PNG into assets/otter.png."""
+    os.makedirs(assets_dir, exist_ok=True)
+    active = user.get("recentCommits", {}).get("totalCommitContributions", 0) > 0
+    src = os.path.join(assets_dir, otter_variant(active))
+    dst = os.path.join(assets_dir, "otter.png")
+    with open(src, "rb") as handle:
+        data = handle.read()
+    with open(dst, "wb") as handle:
+        handle.write(data)
+    return dst
 
 
 def write_cards(user: dict, assets_dir: str = ASSETS_DIR) -> list[str]:
     """Render all cards and write them into the assets directory."""
     os.makedirs(assets_dir, exist_ok=True)
-    active = user.get("recentCommits", {}).get("totalCommitContributions", 0) > 0
     cards = {
         "stats.svg": render_stats_card(user, CARD_WIDTH, CARD_HEIGHT),
         "streak.svg": render_streak_card(user, CARD_WIDTH, CARD_HEIGHT),
         "top-langs.svg": render_langs_card(aggregate_languages(user), CARD_WIDTH, CARD_HEIGHT),
-        "otter.svg": render_otter(active, CARD_WIDTH, CARD_HEIGHT),
     }
     paths = []
     for name, svg in cards.items():
@@ -304,6 +225,7 @@ def write_cards(user: dict, assets_dir: str = ASSETS_DIR) -> list[str]:
         with open(path, "w", encoding="utf-8") as handle:
             handle.write(svg + "\n")
         paths.append(path)
+    paths.append(write_otter(user, assets_dir))
     return paths
 
 
