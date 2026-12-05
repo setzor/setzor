@@ -72,6 +72,27 @@ def test_render_cards_produce_themed_svg():
     assert "top languages" in langs_svg
 
 
+def test_otter_sprite_rows_are_uniform():
+    width = len(stats.OTTER_BODY[0])
+    for row in stats.OTTER_BODY:
+        assert len(row) == width
+    for face in (stats.OTTER_HAPPY_FACE, stats.OTTER_BORED_FACE):
+        for row in face.values():
+            assert len(row) == width
+
+
+def test_render_otter_moods_differ():
+    happy = stats.render_otter(True)
+    bored = stats.render_otter(False)
+    for svg in (happy, bored):
+        assert f'width="{stats.CARD_WIDTH}" height="{stats.CARD_HEIGHT}"' in svg
+        assert f'rx="{stats.CARD_RADIUS}"' in svg
+    assert stats.OTTER_PALETTE["H"] in happy
+    assert stats.OTTER_PALETTE["Z"] in bored
+    assert stats.OTTER_PALETTE["H"] not in bored
+    assert happy != bored
+
+
 def test_all_cards_share_uniform_dimensions_and_radius():
     user = {
         "followers": {"totalCount": 1},
