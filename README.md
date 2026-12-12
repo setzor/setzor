@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/meadow-banner.png" alt="Cozy retro pixel-art cottage porch overlooking a sunlit meadow brook, footbridge, sleeping dog, steaming mug, and distant misty hills" width="100%" />
+<img src="assets/meadow-banner.png?v=2" alt="Cozy retro pixel-art cottage porch overlooking a sunlit meadow brook, footbridge, sleeping dog, steaming mug, and distant misty hills" width="100%" />
 
 <h2>george stevenson &nbsp;·&nbsp; <code>@setzor</code></h2>
 
@@ -18,7 +18,7 @@
 
 ### Field Notes
 
-<img align="right" src="assets/otter.png" width="216" alt="Pixel-art river otter floating in a meadow stream — sunlit and smiling after a commit this week, drifting quietly in twilight mist otherwise" />
+<img align="right" src="assets/otter.png?v=2" width="216" alt="Pixel-art river otter floating in a meadow stream — sunlit and smiling after a commit this week, drifting quietly in twilight mist otherwise" />
 
 Open-source tinkerer, avid reader, and LL.M. student in cybercrime & international law. I build small, calm, useful tools — the kind that feel like a warm mug on a cool highveld evening.
 
@@ -53,7 +53,7 @@ Open-source tinkerer, avid reader, and LL.M. student in cybercrime & internation
 
 <br /><br />
 
-<img src="assets/kettle-vignette.png" width="430" alt="Sunset windowsill with a steaming sage-green kettle, warm ceramic mug, open journal, pencil, and banana overlooking a golden meadow" />
+<img src="assets/kettle-vignette.png?v=2" width="430" alt="Sunset windowsill with a steaming sage-green kettle, warm ceramic mug, open journal, pencil, and banana overlooking a golden meadow" />
 
 <br />
 
