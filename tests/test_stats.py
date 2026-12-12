@@ -65,7 +65,8 @@ def test_render_cards_produce_themed_svg():
     for svg in (stats_svg, streak_svg, langs_svg):
         assert svg.startswith("<svg")
         assert svg.endswith("</svg>")
-        assert f'fill="#{stats.BG}"' in svg
+        assert 'id="cardbg"' in svg
+        assert f'rx="{stats.CARD_RADIUS}"' in svg
     assert "adventurer" in stats_svg
     assert "748" in stats_svg
     assert "streak log" in streak_svg
