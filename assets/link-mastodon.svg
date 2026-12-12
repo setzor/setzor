@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="196" height="38" viewBox="0 0 196 38" role="img" aria-label="mastodon: @JungleGeorge">
+  <!-- Pixel button shadow -->
+  <rect x="2" y="4" width="192" height="33" rx="8" fill="#4A3327" opacity="0.22"/>
+  <!-- Parchment body -->
+  <rect x="1.5" y="1.5" width="192" height="32" rx="7" fill="#FAF2E1" stroke="#4A3327" stroke-width="2"/>
+  <!-- Inner warm inset -->
+  <rect x="4.5" y="4.5" width="186" height="26" rx="4.5" fill="#F5FAF3" stroke="#C9AE8B" stroke-width="1"/>
+  <!-- Retro pixel gem bullet -->
+  <g shape-rendering="crispEdges">
+    <rect x="13" y="13" width="8" height="8" fill="#4A3327"/>
+    <rect x="14" y="14" width="6" height="6" fill="#5E8E64"/>
+    <rect x="15" y="15" width="2" height="2" fill="#FFFDF7"/>
+  </g>
+  <text x="29" y="21" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">mastodon</text>
+  <text x="183" y="21" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" text-anchor="end" fill="#8E705C">@JungleGeorge</text>
+</svg>
