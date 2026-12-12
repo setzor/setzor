@@ -74,23 +74,23 @@ def test_render_cards_produce_themed_svg():
 
 
 def test_otter_variant_matches_commit_activity():
-    assert stats.otter_variant(True) == "otter-happy.png"
-    assert stats.otter_variant(False) == "otter-bored.png"
+    assert stats.otter_variant(True) == "otter-happy.svg"
+    assert stats.otter_variant(False) == "otter-bored.svg"
 
 
 def test_write_otter_copies_the_active_variant(tmp_path):
     import shutil
 
-    for name in ("otter-happy.png", "otter-bored.png"):
+    for name in ("otter-happy.svg", "otter-bored.svg"):
         shutil.copy(os.path.join(stats.ASSETS_DIR, name), tmp_path / name)
     user = {"recentCommits": {"totalCommitContributions": 5}}
     out = stats.write_otter(user, str(tmp_path))
-    with open(out, "rb") as handle:
-        assert handle.read() == (tmp_path / "otter-happy.png").read_bytes()
+    with open(out, encoding="utf-8") as handle:
+        assert handle.read() == (tmp_path / "otter-happy.svg").read_text(encoding="utf-8")
     user = {"recentCommits": {"totalCommitContributions": 0}}
     out = stats.write_otter(user, str(tmp_path))
-    with open(out, "rb") as handle:
-        assert handle.read() == (tmp_path / "otter-bored.png").read_bytes()
+    with open(out, encoding="utf-8") as handle:
+        assert handle.read() == (tmp_path / "otter-bored.svg").read_text(encoding="utf-8")
 
 
 def test_all_cards_share_uniform_dimensions_and_radius():

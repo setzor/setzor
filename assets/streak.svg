@@ -1,11 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="165" viewBox="0 0 495 165" role="img">
-<defs><linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1E4A"/><stop offset="1" stop-color="#171130"/></linearGradient></defs>
-<rect width="495" height="165" rx="16" fill="url(#cardbg)" stroke="#FF9F68" stroke-opacity="0.35" stroke-width="1.5"/>
-<text x="24" y="36" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#FFD97D">streak log</text>
-<text x="24" y="92" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#FF9F68">1</text>
-<text x="24" y="118" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8AA8">current streak</text>
-<text x="173" y="92" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFD97D">11</text>
-<text x="173" y="118" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8AA8">longest streak</text>
-<text x="322" y="92" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#F2E9D8">819</text>
-<text x="322" y="118" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8AA8">total contributions</text>
+<defs>
+<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3A2566"/><stop offset="0.55" stop-color="#251748"/><stop offset="1" stop-color="#150D2B"/></linearGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.03"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+<radialGradient id="glow" cx="0.1" cy="0" r="1.2"><stop offset="0" stop-color="#C792EA" stop-opacity="0.35"/><stop offset="1" stop-color="#C792EA" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="495" height="165" rx="18" fill="url(#cardbg)"/>
+<ellipse cx="79.2" cy="-33.0" rx="272.25" ry="123.75" fill="#C792EA" opacity="0.3" filter="url(#soft)"/>
+<rect x="9" y="9" width="477" height="147" rx="12" fill="url(#sheen)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+<text x="26" y="37" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0.4" fill="#FFD97D">streak log</text>
+<rect x="26" y="46" width="36" height="3" rx="1.5" fill="#C792EA" opacity="0.9"/>
+<circle cx="27" cy="70" r="3.5" fill="FFD97D" opacity="0.9"/>
+<text x="24" y="106" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#FFD97D">1</text>
+<text x="24" y="128" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8FB8">current streak</text>
+<circle cx="176" cy="70" r="3.5" fill="C792EA" opacity="0.9"/>
+<text x="173" y="106" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#C792EA">11</text>
+<text x="173" y="128" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8FB8">longest streak</text>
+<circle cx="325" cy="70" r="3.5" fill="7FD1E8" opacity="0.9"/>
+<text x="322" y="106" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#7FD1E8">829</text>
+<text x="322" y="128" font-family="'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#9F8FB8">total contributions</text>
 </svg>

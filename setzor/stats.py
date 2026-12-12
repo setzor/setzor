@@ -9,17 +9,18 @@ from datetime import date, datetime, timedelta, timezone
 
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 
-BG = "1B1630"
+BG = "150D2B"
 TITLE = "FFD97D"
-TEXT = "F2E9D8"
-ACCENT = "FF9F68"
-MUTED = "9F8AA8"
+TEXT = "F4EEFA"
+ACCENT = "C792EA"
+ACCENT_SOFT = "7FD1E8"
+MUTED = "9F8FB8"
 
 CARD_WIDTH = 495
 CARD_HEIGHT = 165
-CARD_RADIUS = 16
+CARD_RADIUS = 18
 
-FONT = "'Segoe UI', Helvetica, Arial, sans-serif"
+FONT = "'Inter', 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 GRAPHQL_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -117,12 +118,26 @@ def aggregate_languages(user: dict, limit: int = 8) -> list[dict]:
 
 
 def _card(width: int, height: int, title: str) -> list[str]:
+    """Open a glassy card: plum gradient base, corner glow, frosted inner panel."""
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
-        '<defs><linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="#2A1E4A"/><stop offset="1" stop-color="#171130"/></linearGradient></defs>',
-        f'<rect width="{width}" height="{height}" rx="{CARD_RADIUS}" fill="url(#cardbg)" stroke="#{ACCENT}" stroke-opacity="0.35" stroke-width="1.5"/>',
-        f'<text x="24" y="36" font-family="{FONT}" font-size="19" font-weight="700" fill="#{TITLE}">{title}</text>',
+        "<defs>",
+        '<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#3A2566"/><stop offset="0.55" stop-color="#251748"/><stop offset="1" stop-color="#150D2B"/></linearGradient>',
+        '<linearGradient id="sheen" x1="0" y1="0" x2="0.9" y2="1">'
+        '<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/>'
+        '<stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.03"/>'
+        '<stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>',
+        '<radialGradient id="glow" cx="0.1" cy="0" r="1.2">'
+        f'<stop offset="0" stop-color="#{ACCENT}" stop-opacity="0.35"/>'
+        f'<stop offset="1" stop-color="#{ACCENT}" stop-opacity="0"/></radialGradient>',
+        '<filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="16"/></filter>',
+        "</defs>",
+        f'<rect width="{width}" height="{height}" rx="{CARD_RADIUS}" fill="url(#cardbg)"/>',
+        f'<ellipse cx="{width * 0.16}" cy="{-height * 0.2}" rx="{width * 0.55}" ry="{height * 0.75}" fill="#{ACCENT}" opacity="0.3" filter="url(#soft)"/>',
+        f'<rect x="9" y="9" width="{width - 18}" height="{height - 18}" rx="{CARD_RADIUS - 6}" fill="url(#sheen)" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>',
+        f'<text x="26" y="37" font-family="{FONT}" font-size="19" font-weight="700" letter-spacing="0.4" fill="#{TITLE}">{title}</text>',
+        f'<rect x="26" y="46" width="36" height="3" rx="1.5" fill="#{ACCENT}" opacity="0.9"/>',
     ]
     return lines
 
@@ -150,12 +165,12 @@ def render_stats_card(user: dict, width: int = CARD_WIDTH, height: int = CARD_HE
         ("total contributions", collection["contributionCalendar"]["totalContributions"]),
     ]
     lines = _card(width, height, "adventurer's log")
-    y = 62
+    y = 66
     for label, value in rows:
-        lines.append(f'<rect x="24" y="{y - 10}" width="8" height="8" rx="4" fill="#{ACCENT}"/>')
+        lines.append(f'<circle cx="30" cy="{y - 4}" r="3.5" fill="#{ACCENT}"/>')
         lines.append(_text(42, y, label, TEXT))
-        lines.append(_text(width - 24, y, str(value), ACCENT, bold=True, anchor="end"))
-        y += 18
+        lines.append(_text(width - 24, y, str(value), TITLE, bold=True, anchor="end"))
+        y += 17
     lines.append("</svg>")
     return "\n".join(lines)
 
@@ -166,16 +181,17 @@ def render_streak_card(user: dict, width: int = CARD_WIDTH, height: int = CARD_H
     current, longest = compute_streaks(days)
     total = user["contributionsCollection"]["contributionCalendar"]["totalContributions"]
     columns = [
-        ("current streak", current, ACCENT),
-        ("longest streak", longest, TITLE),
-        ("total contributions", total, TEXT),
+        ("current streak", current, TITLE),
+        ("longest streak", longest, ACCENT),
+        ("total contributions", total, ACCENT_SOFT),
     ]
     lines = _card(width, height, "streak log")
     slot = (width - 48) // 3
     for index, (label, value, color) in enumerate(columns):
         x = 24 + index * slot
-        lines.append(_text(x, 92, str(value), color, size=30, bold=True))
-        lines.append(_text(x, 118, label, MUTED, size=12))
+        lines.append(f'<circle cx="{x + 3}" cy="70" r="3.5" fill="{color}" opacity="0.9"/>')
+        lines.append(_text(x, 106, str(value), color, size=30, bold=True))
+        lines.append(_text(x, 128, label, MUTED, size=12))
     lines.append("</svg>")
     return "\n".join(lines)
 
@@ -185,12 +201,13 @@ def render_langs_card(languages: list[dict], width: int = CARD_WIDTH, height: in
     lines = _card(width, height, "top languages")
     bar_x = 150
     bar_max = width - bar_x - 80
-    y = 56
+    y = 62
     for item in languages:
         color = (item["color"] or ACCENT).lstrip("#")
         bar_width = max(2, int(bar_max * item["percent"] / 100))
         lines.append(_text(24, y, _escape(item["name"]), TEXT, size=11))
-        lines.append(f'<rect x="{bar_x}" y="{y - 8}" width="{bar_width}" height="7" rx="3" fill="#{color}"/>')
+        lines.append(f'<rect x="{bar_x}" y="{y - 9}" width="{bar_max}" height="7" rx="3.5" fill="#FFFFFF" opacity="0.08"/>')
+        lines.append(f'<rect x="{bar_x}" y="{y - 9}" width="{bar_width}" height="7" rx="3.5" fill="#{color}"/>')
         lines.append(_text(width - 24, y, f'{item["percent"]}%', MUTED, size=11, anchor="end"))
         y += 14
     lines.append("</svg>")
@@ -199,18 +216,18 @@ def render_langs_card(languages: list[dict], width: int = CARD_WIDTH, height: in
 
 def otter_variant(active: bool) -> str:
     """Pick the otter image variant: smiling after a commit this week, plain otherwise."""
-    return "otter-happy.png" if active else "otter-bored.png"
+    return "otter-happy.svg" if active else "otter-bored.svg"
 
 
 def write_otter(user: dict, assets_dir: str = ASSETS_DIR) -> str:
-    """Copy the mood-appropriate otter PNG into assets/otter.png."""
+    """Copy the mood-appropriate stained-glass otter SVG into assets/otter.svg."""
     os.makedirs(assets_dir, exist_ok=True)
     active = user.get("recentCommits", {}).get("totalCommitContributions", 0) > 0
     src = os.path.join(assets_dir, otter_variant(active))
-    dst = os.path.join(assets_dir, "otter.png")
-    with open(src, "rb") as handle:
+    dst = os.path.join(assets_dir, "otter.svg")
+    with open(src, encoding="utf-8") as handle:
         data = handle.read()
-    with open(dst, "wb") as handle:
+    with open(dst, "w", encoding="utf-8") as handle:
         handle.write(data)
     return dst
 

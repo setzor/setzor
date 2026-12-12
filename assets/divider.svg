@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="366" height="12" viewBox="0 0 366 12" role="img" aria-label="gradient divider">
 <defs>
 <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#FF9F68" stop-opacity="0"/>
+<stop offset="0" stop-color="#C792EA" stop-opacity="0"/>
 <stop offset="0.5" stop-color="#FFD97D"/>
-<stop offset="1" stop-color="#FF9F68" stop-opacity="0"/>
+<stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
 </linearGradient>
 </defs>
 <rect x="0" y="5" width="366" height="2" rx="1" fill="url(#line)"/>
