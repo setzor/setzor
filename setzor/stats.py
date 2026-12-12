@@ -17,7 +17,9 @@ MUTED = "9F8AA8"
 
 CARD_WIDTH = 495
 CARD_HEIGHT = 165
-CARD_RADIUS = 12
+CARD_RADIUS = 16
+
+FONT = "'Segoe UI', Helvetica, Arial, sans-serif"
 
 GRAPHQL_QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -117,16 +119,18 @@ def aggregate_languages(user: dict, limit: int = 8) -> list[dict]:
 def _card(width: int, height: int, title: str) -> list[str]:
     lines = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img">',
-        f'<rect width="{width}" height="{height}" rx="{CARD_RADIUS}" fill="#{BG}"/>',
-        f'<text x="24" y="34" font-family="monospace" font-size="18" font-weight="bold" fill="#{TITLE}">{title}</text>',
+        '<defs><linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="#2A1E4A"/><stop offset="1" stop-color="#171130"/></linearGradient></defs>',
+        f'<rect width="{width}" height="{height}" rx="{CARD_RADIUS}" fill="url(#cardbg)" stroke="#{ACCENT}" stroke-opacity="0.35" stroke-width="1.5"/>',
+        f'<text x="24" y="36" font-family="{FONT}" font-size="19" font-weight="700" fill="#{TITLE}">{title}</text>',
     ]
     return lines
 
 
 def _text(x: int, y: int, content: str, fill: str, size: int = 14, bold: bool = False, anchor: str = "start") -> str:
-    weight = ' font-weight="bold"' if bold else ""
+    weight = ' font-weight="700"' if bold else ""
     end = ' text-anchor="end"' if anchor == "end" else ""
-    return f'<text x="{x}" y="{y}" font-family="monospace" font-size="{size}"{weight}{end} fill="#{fill}">{content}</text>'
+    return f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="{size}"{weight}{end} fill="#{fill}">{content}</text>'
 
 
 def _escape(value: object) -> str:
@@ -148,7 +152,7 @@ def render_stats_card(user: dict, width: int = CARD_WIDTH, height: int = CARD_HE
     lines = _card(width, height, "adventurer's log")
     y = 62
     for label, value in rows:
-        lines.append(f'<rect x="24" y="{y - 10}" width="8" height="8" fill="#{ACCENT}"/>')
+        lines.append(f'<rect x="24" y="{y - 10}" width="8" height="8" rx="4" fill="#{ACCENT}"/>')
         lines.append(_text(42, y, label, TEXT))
         lines.append(_text(width - 24, y, str(value), ACCENT, bold=True, anchor="end"))
         y += 18
