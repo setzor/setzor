@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/banner.svg?v=2" alt="dark plum glass banner with glowing hairlines and stars" width="100%" />
-
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Inter&size=18&pause=1400&color=FFD97D&center=true&vCenter=true&width=680&lines=hi%2C+i%27m+george...;welcome+to+my+cozy+corner+of+the+internet;currently+studying+cybercrime+%26+international+law;built+with+python%2C+rust%2C+and+extra+banana" alt="typing" width="680" /></a>
 
 # george stevenson
@@ -51,18 +49,6 @@ i make small, useful tools — the kind that feel like a warm mug on a cold nigh
 <p align="center">
 <img src="assets/top-langs.svg?v=3" width="495" alt="top languages" />
 </p>
-
----
-
-## 🦦 the otterly committed
-
-<div align="center">
-
-<img src="assets/otter.svg?v=7" width="220" alt="stained-glass otter, glowing gold and violet after a commit this week, cool and muted when the week is quiet" />
-
-</div>
-
-*he floats through the week — content after a fresh commit, bored when the commits run dry.*
 
 ---
 
