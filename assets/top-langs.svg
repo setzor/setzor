@@ -10,29 +10,26 @@
 <text x="36" y="31" font-family="Georgia, 'Palatino Linotype', 'Book Antiqua', serif" font-size="15.5" font-weight="700" fill="#4A3327">Craft &amp; Tools</text>
 <text x="834" y="30" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="10" text-anchor="end" fill="#8E705C">languages by codebase</text>
 <rect x="21" y="59" width="810" height="18" rx="4" fill="#F2E4C9" stroke="#4A3327" stroke-width="1.6"/>
-<g clip-path="url(#langbar-clip)"><rect x="22.0" y="60" width="447.6" height="16" fill="#3572A5"/><rect x="469.6" y="60" width="140.6" height="16" fill="#3178c6"/><rect x="610.2" y="60" width="74.3" height="16" fill="#e34c26"/><rect x="684.6" y="60" width="70.3" height="16" fill="#663399"/><rect x="754.9" y="60" width="31.5" height="16" fill="#dea584"/><rect x="786.4" y="60" width="30.7" height="16" fill="#B34936"/><rect x="817.1" y="60" width="7.3" height="16" fill="#E3F171"/><rect x="824.3" y="60" width="5.7" height="16" fill="#198CE7"/></g>
+<g clip-path="url(#langbar-clip)"><rect x="22.0" y="60" width="468.3" height="16" fill="#3572A5"/><rect x="490.3" y="60" width="147.2" height="16" fill="#3178c6"/><rect x="637.5" y="60" width="77.6" height="16" fill="#e34c26"/><rect x="715.1" y="60" width="72.8" height="16" fill="#663399"/><rect x="787.9" y="60" width="31.5" height="16" fill="#dea584"/><rect x="819.5" y="60" width="5.7" height="16" fill="#89e051"/><rect x="825.1" y="60" width="4.9" height="16" fill="#f1e05a"/></g>
 <rect x="22.0" y="95" width="10" height="10" rx="2" fill="#3572A5" stroke="#4A3327" stroke-width="1.1"/>
 <text x="38.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">Python</text>
-<text x="206.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">55.4%</text>
+<text x="206.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">57.9%</text>
 <rect x="230.0" y="95" width="10" height="10" rx="2" fill="#3178c6" stroke="#4A3327" stroke-width="1.1"/>
 <text x="246.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">TypeScript</text>
-<text x="414.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">17.4%</text>
+<text x="414.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">18.2%</text>
 <rect x="438.0" y="95" width="10" height="10" rx="2" fill="#e34c26" stroke="#4A3327" stroke-width="1.1"/>
 <text x="454.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">HTML</text>
-<text x="622.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">9.2%</text>
+<text x="622.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">9.6%</text>
 <rect x="646.0" y="95" width="10" height="10" rx="2" fill="#663399" stroke="#4A3327" stroke-width="1.1"/>
 <text x="662.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">CSS</text>
-<text x="830.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">8.7%</text>
+<text x="830.0" y="104" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">9.0%</text>
 <rect x="22.0" y="123" width="10" height="10" rx="2" fill="#dea584" stroke="#4A3327" stroke-width="1.1"/>
 <text x="38.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">Rust</text>
 <text x="206.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">3.9%</text>
-<rect x="230.0" y="123" width="10" height="10" rx="2" fill="#B34936" stroke="#4A3327" stroke-width="1.1"/>
-<text x="246.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">SAS</text>
-<text x="414.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">3.8%</text>
-<rect x="438.0" y="123" width="10" height="10" rx="2" fill="#E3F171" stroke="#4A3327" stroke-width="1.1"/>
-<text x="454.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">Pascal</text>
-<text x="622.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">0.9%</text>
-<rect x="646.0" y="123" width="10" height="10" rx="2" fill="#198CE7" stroke="#4A3327" stroke-width="1.1"/>
-<text x="662.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">R</text>
-<text x="830.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">0.7%</text>
+<rect x="230.0" y="123" width="10" height="10" rx="2" fill="#89e051" stroke="#4A3327" stroke-width="1.1"/>
+<text x="246.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">Shell</text>
+<text x="414.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">0.7%</text>
+<rect x="438.0" y="123" width="10" height="10" rx="2" fill="#f1e05a" stroke="#4A3327" stroke-width="1.1"/>
+<text x="454.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#4A3327">JavaScript</text>
+<text x="622.0" y="132" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace" font-size="11" text-anchor="end" fill="#8E705C">0.6%</text>
 </svg>
