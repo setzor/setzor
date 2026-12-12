@@ -1,10 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="366" height="12" viewBox="0 0 366 12" role="img" aria-label="gradient divider">
-<defs>
-<linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
-<stop offset="0" stop-color="#C792EA" stop-opacity="0"/>
-<stop offset="0.5" stop-color="#FFD97D"/>
-<stop offset="1" stop-color="#C792EA" stop-opacity="0"/>
-</linearGradient>
-</defs>
-<rect x="0" y="5" width="366" height="2" rx="1" fill="url(#line)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="24" viewBox="0 0 520 24" role="img" aria-label="botanical meadow divider">
+  <rect x="20" y="11" width="206" height="2" rx="1" fill="#DEC9A4"/>
+  <rect x="294" y="11" width="206" height="2" rx="1" fill="#DEC9A4"/>
+  <g shape-rendering="crispEdges">
+    <!-- left pixel leaf -->
+    <rect x="234" y="10" width="4" height="4" fill="#5E8E64"/>
+    <rect x="238" y="8" width="6" height="4" fill="#5E8E64"/>
+    <rect x="240" y="12" width="4" height="4" fill="#8EB889"/>
+    <rect x="244" y="10" width="4" height="4" fill="#8C6249"/>
+    <!-- center honey-gold diamond -->
+    <rect x="258" y="6" width="4" height="4" fill="#E6B45C"/>
+    <rect x="254" y="10" width="12" height="4" fill="#E6B45C"/>
+    <rect x="258" y="14" width="4" height="4" fill="#E6B45C"/>
+    <rect x="258" y="10" width="4" height="4" fill="#FAF2E1"/>
+    <!-- right pixel leaf -->
+    <rect x="272" y="10" width="4" height="4" fill="#8C6249"/>
+    <rect x="276" y="8" width="6" height="4" fill="#5E8E64"/>
+    <rect x="276" y="12" width="4" height="4" fill="#8EB889"/>
+    <rect x="282" y="10" width="4" height="4" fill="#5E8E64"/>
+  </g>
 </svg>
