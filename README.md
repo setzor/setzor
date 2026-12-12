@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="synthwave banner: glowing sliced sun over a perspective grid at dusk" width="100%" />
+<img src="assets/banner.svg" alt="dark plum banner with soft glowing aurora gradients and scattered stars" width="100%" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&pause=1400&color=FFD97D&center=true&vCenter=true&width=680&lines=hi%2C+i%27m+george...;welcome+to+my+cozy+corner+of+the+internet;currently+studying+cybercrime+%26+international+law;built+with+python%2C+rust%2C+and+extra+banana" alt="typing" width="680" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Inter&size=18&pause=1400&color=FFD97D&center=true&vCenter=true&width=680&lines=hi%2C+i%27m+george...;welcome+to+my+cozy+corner+of+the+internet;currently+studying+cybercrime+%26+international+law;built+with+python%2C+rust%2C+and+extra+banana" alt="typing" width="680" /></a>
 
 # george stevenson
 
@@ -20,12 +20,12 @@ i make small, useful tools — the kind that feel like a warm mug on a cold nigh
 ## about
 
 <p align="center">
-<img src="https://img.shields.io/badge/class-cozy%20open-source%20gremlin-FF9F68?style=flat-square&labelColor=241B3F" alt="class: cozy open-source gremlin" />
-<img src="https://img.shields.io/badge/base%20camp-joburg%2C%20ZA-FFD97D?style=flat-square&labelColor=241B3F" alt="base camp: johannesburg" />
-<img src="https://img.shields.io/badge/side%20quest-LL.M.%20cybercrime%20%26%20intl.%20law-C792EA?style=flat-square&labelColor=241B3F" alt="side quest: LL.M. cybercrime and international law" />
-<img src="https://img.shields.io/badge/companion-a%20very%20good%20dog-9BE8A8?style=flat-square&labelColor=241B3F" alt="companion: a very good dog" />
-<img src="https://img.shields.io/badge/fuel-coffee%20%26%20bananas-FF9F68?style=flat-square&labelColor=241B3F" alt="fuel: coffee and bananas" />
-<img src="https://img.shields.io/badge/toolkit-python%20%C2%B7%20rust%20%C2%B7%20qt%2Fkde%20%C2%B7%20linux-7FD1E8?style=flat-square&labelColor=241B3F" alt="toolkit: python, rust, qt/kde, linux" />
+<img src="https://img.shields.io/badge/class-cozy%20open-source%20gremlin-FF9F68?style=flat-square&labelColor=1E1436" alt="class: cozy open-source gremlin" />
+<img src="https://img.shields.io/badge/base%20camp-joburg%2C%20ZA-FFD97D?style=flat-square&labelColor=1E1436" alt="base camp: johannesburg" />
+<img src="https://img.shields.io/badge/side%20quest-LL.M.%20cybercrime%20%26%20intl.%20law-C792EA?style=flat-square&labelColor=1E1436" alt="side quest: LL.M. cybercrime and international law" />
+<img src="https://img.shields.io/badge/companion-a%20very%20good%20dog-9BE8A8?style=flat-square&labelColor=1E1436" alt="companion: a very good dog" />
+<img src="https://img.shields.io/badge/fuel-coffee%20%26%20bananas-FF9F68?style=flat-square&labelColor=1E1436" alt="fuel: coffee and bananas" />
+<img src="https://img.shields.io/badge/toolkit-python%20%C2%B7%20rust%20%C2%B7%20qt%2Fkde%20%C2%B7%20linux-7FD1E8?style=flat-square&labelColor=1E1436" alt="toolkit: python, rust, qt/kde, linux" />
 </p>
 
 ---
@@ -43,13 +43,13 @@ i make small, useful tools — the kind that feel like a warm mug on a cold nigh
 ## 📊 stats
 
 <p align="center">
-<img src="assets/stats.svg?v=2" width="495" alt="github stats" />
+<img src="assets/stats.svg?v=3" width="495" alt="github stats" />
 </p>
 <p align="center">
-<img src="assets/streak.svg?v=2" width="495" alt="streak stats" />
+<img src="assets/streak.svg?v=3" width="495" alt="streak stats" />
 </p>
 <p align="center">
-<img src="assets/top-langs.svg?v=2" width="495" alt="top languages" />
+<img src="assets/top-langs.svg?v=3" width="495" alt="top languages" />
 </p>
 
 ---
@@ -58,7 +58,7 @@ i make small, useful tools — the kind that feel like a warm mug on a cold nigh
 
 <div align="center">
 
-<img src="assets/otter.png?v=5" width="200" alt="stained-glass otter, vivid after a commit this week, dimmed when the week is quiet" />
+<img src="assets/otter.svg?v=6" width="220" alt="stained-glass otter, glowing gold and violet after a commit this week, cool and muted when the week is quiet" />
 
 </div>
 
@@ -68,10 +68,10 @@ i make small, useful tools — the kind that feel like a warm mug on a cold nigh
 
 ## 👋 come say hi
 
-[![website](https://img.shields.io/badge/website-georgestevenson.co.za-FFD97D?style=flat-square&labelColor=241B3F&logo=aboutdotme&logoColor=FFD97D)](http://georgestevenson.co.za)
-[![mastodon](https://img.shields.io/badge/mastodon-@JungleGeorge-9BE8A8?style=flat-square&labelColor=241B3F&logo=mastodon&logoColor=9BE8A8)](https://mastodon.africa/@JungleGeorge)
-[![bluesky](https://img.shields.io/badge/bluesky-@junglgeorg-7FD1E8?style=flat-square&labelColor=241B3F&logo=bluesky&logoColor=7FD1E8)](https://bsky.app/profile/junglgeorg.bsky.social)
-[![linkedin](https://img.shields.io/badge/linkedin-george%20stevenson-C792EA?style=flat-square&labelColor=241B3F&logo=linkedin&logoColor=C792EA)](https://www.linkedin.com/in/georgethomasstevenson)
+[![website](https://img.shields.io/badge/website-georgestevenson.co.za-FFD97D?style=flat-square&labelColor=1E1436&logo=aboutdotme&logoColor=FFD97D)](http://georgestevenson.co.za)
+[![mastodon](https://img.shields.io/badge/mastodon-@JungleGeorge-9BE8A8?style=flat-square&labelColor=1E1436&logo=mastodon&logoColor=9BE8A8)](https://mastodon.africa/@JungleGeorge)
+[![bluesky](https://img.shields.io/badge/bluesky-@junglgeorg-7FD1E8?style=flat-square&labelColor=1E1436&logo=bluesky&logoColor=7FD1E8)](https://bsky.app/profile/junglgeorg.bsky.social)
+[![linkedin](https://img.shields.io/badge/linkedin-george%20stevenson-C792EA?style=flat-square&labelColor=1E1436&logo=linkedin&logoColor=C792EA)](https://www.linkedin.com/in/georgethomasstevenson)
 
 <div align="center">
 

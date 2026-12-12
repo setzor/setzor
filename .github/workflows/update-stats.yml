@@ -1,4 +1,4 @@
-name: update pixel stats
+name: refresh profile stats cards
 
 on:
   schedule:
@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add assets/stats.svg assets/streak.svg assets/top-langs.svg assets/otter.png
-          git diff --cached --quiet || git commit -m "chore: refresh pixel stats cards"
+          git add assets/stats.svg assets/streak.svg assets/top-langs.svg assets/otter.svg
+          git diff --cached --quiet || git commit -m "chore: refresh profile stats cards"
           git push
